@@ -19,6 +19,14 @@ from tonerhound.models.types import (
 )
 from tonerhound.resolution.resolver import EvidenceResolver
 
+
+def main(argv: list[str] | None = None) -> None:
+    """CLI entrypoint for TonerHound."""
+    from tonerhound.cli import main as _cli_main
+
+    _cli_main(argv)
+
+
 __version__ = "0.6.0"
 
 __all__ = [
@@ -37,6 +45,7 @@ __all__ = [
     "ProvenanceStatus",
     "ResolutionResult",
     "VisualLine",
+    "main",
     "resolve",
     "union_bbox_list",
 ]

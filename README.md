@@ -61,7 +61,20 @@ uv sync
 
 Requires Python 3.12+ and Tesseract OCR. Install Tesseract via `brew install tesseract` (macOS) or `apt install tesseract-ocr` (Linux).
 
-### Resolve Evidence for Extracted Fields
+### Run Verification Layer (CLI)
+
+Verify any extracted JSON against its source PDF in a single command:
+
+```bash
+# Verify document against JSON extraction:
+tonerhound verify document.pdf extraction.json
+
+# Or directly with uv:
+uv run tonerhound verify document.pdf extraction.json --output report.json --verbose
+```
+TonerHound supports dictionary outputs, flat arrays of fields, and question paper / exam MCQ structures (such as those output by DocuMorph and pdf-to-json).
+
+### Resolve Evidence for Extracted Fields (Python API)
 
 ```python
 import tonerhound
